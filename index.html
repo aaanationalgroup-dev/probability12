@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMC 8 Probability Problems</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --card-background: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-background);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2, h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Forms and Inputs */
+        input[type="text"], select {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 11px 20px; /* Slightly adjusted padding */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        .btn-danger:hover {
+            background-color: #bd2130;
+        }
+
+        /* Quiz Specific Styles */
+        .question-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .option {
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: var(--primary-color);
+        }
+
+        .selected {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .correct {
+            background-color: var(--success-color) !important;
+            color: white;
+        }
+
+        .incorrect {
+            background-color: var(--danger-color) !important;
+            color: white;
+        }
+
+        .hint-box {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #ffeeba;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* Results Page Styles */
+        .results-summary {
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .incorrect-solution {
+            border: 1px solid var(--danger-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            background-color: #f8d7da;
+        }
+
+        .solution-math {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        
+        .solution-math p, .solution-math ul, .solution-math ol {
+            margin: 5px 0;
+        }
+        
+        .theory-box {
+            border-left: 5px solid var(--primary-color);
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #f0f8ff;
+        }
+        
+        .tts-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .tts-controls select {
+             width: 250px;
+        }
+
+        /* Added style for the highlighted/bolded text in the questions */
+        .highlighted-text {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <header>
+        <h1>AMC 8 Probability Problems</h1>
+    </header>
+
+    <div class="container">
+        <div id="app-container">
+            </div>
+    </div>
+
+    <script>
+        const appContainer = document.getElementById('app-container');
+        let currentPage = 'home';
+        let studentName = '';
+        let currentQuestionIndex = 0;
+        let answers = Array(20).fill(null); 
+
+        // --- TTS and Voice Functions ---
+        const synth = window.speechSynthesis;
+        let voices = [];
+        let ttsReady = false;
+        let currentUtterance = null;
+
+        function populateVoiceList() {
+            // Filter for English voices for consistency, as all content is English
+            voices = synth.getVoices().filter(voice => voice.lang.startsWith('en'));
+            const voiceSelects = document.querySelectorAll('#voice-select');
+            
+            voiceSelects.forEach(voiceSelect => {
+                const selectedIndex = voiceSelect.selectedIndex;
+                voiceSelect.innerHTML = '';
+                
+                if (voices.length === 0) {
+                    const option = document.createElement('option');
+                    option.textContent = "No voices loaded (Try refreshing)";
+                    voiceSelect.appendChild(option);
+                    return;
+                }
+                
+                voices.forEach((voice, index) => {
+                    const option = document.createElement('option');
+                    option.textContent = `${voice.name} (${voice.lang})`;
+                    option.setAttribute('data-name', voice.name);
+                    option.value = index;
+                    // Default to the first English voice
+                    if (!voiceSelect.querySelector('option[selected]')) {
+                         option.selected = true;
+                    }
+                    voiceSelect.appendChild(option);
+                });
+                ttsReady = true;
+
+                // Restore previous selection if possible
+                if (selectedIndex !== -1 && voices[selectedIndex]) {
+                    voiceSelect.value = selectedIndex;
+                }
+            });
+        }
+
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        } else {
+            setTimeout(populateVoiceList, 100); 
+        }
+        
+        function stopSpeaking() {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+        }
+
+        function speakContent(elementId) {
+            stopSpeaking();
+            
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            // Get text, cleaning up math notation for better reading
+            let text = element.innerText || element.textContent;
+            // Simplified math and symbol cleanup for TTS
+            text = text.replace(/(\$|\\\(|\\\))/g, ''); 
+            text = text.replace(/\\(ne|le|ge)/g, ' is not '); 
+            text = text.replace(/\[|\]|\(|\)|\{|\}|\*|_|\\text|\\binom|\\dots|\\cdot|\\times|\\frac|\\pi|\\circ|\\mathrm/g, ' '); 
+            text = text.replace(/\s+/g, ' ').trim();
+
+
+            const voiceSelect = document.getElementById('voice-select');
+            const selectedVoiceIndex = voiceSelect ? voiceSelect.value : 0;
+            const selectedVoice = voices[selectedVoiceIndex];
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = selectedVoice || voices[0];
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+
+            synth.speak(utterance);
+        }
+
+        // --- View Rendering Functions ---
+
+        function typesetMath() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+        
+        function startTest() {
+            stopSpeaking();
+            studentName = document.getElementById('student-name').value || 'Guest Student';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderTestPage();
+        }
+
+        function selectAnswer(element, qIndex) {
+            const options = document.querySelectorAll('#options-container .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            element.classList.add('selected');
+            
+            answers[qIndex] = element.getAttribute('data-option');
+        }
+
+        function showHint(qIndex) {
+            stopSpeaking();
+            const hintBox = document.getElementById(`hint-box-${qIndex}`);
+            if (hintBox) {
+                hintBox.style.display = 'block';
+                typesetMath();
+                speakContent(`hint-box-${qIndex}`); // Read the hint
+            }
+        }
+
+        function nextQuestion() {
+            stopSpeaking();
+            if (answers[currentQuestionIndex] === null) {
+                alert("Please select an answer before moving to the next question.");
+                return;
+            }
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderTestPage();
+            } else if (currentQuestionIndex === questions.length - 1) {
+                renderResultsPage();
+            }
+        }
+        
+        function retakeTest() {
+            stopSpeaking();
+            currentPage = 'home';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderHomePage();
+        }
+        
+        function renderHomePage() {
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>AMC 8 Probability Problems</h2>
+                    <p>This section focuses on **Combinatorics, Permutations, and Restricted Arrangements**, which are fundamental counting principles commonly tested in the AMC 8 competition.</p>
+                    <input type="text" id="student-name" placeholder="Enter your name" value="${studentName}">
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('home-content-for-tts')">Start Reading</button>
+                    </div>
+                    <button class="btn-success" onclick="startTest()">Start Practice (${questions.length} Questions)</button>
+                </div>
+                
+                <div class="card" id="home-content-for-tts">
+                    <h2>Example Analysis: Seating Arrangement with a Driving Constraint</h2>
+                    
+                    <p>Ali, Bonnie, Carlo and Dianna are going to drive together to a nearby theme park. The car they are using has four seats: one driver’s seat, one front passenger seat and two back seats. Bonnie and Carlo are the only two who can drive the car. How many possible seating arrangements are there?</p>
+                    <p><strong>(A) $2$ (B) $4$ (C) $6$ (D) $12$ (E) $24$</strong></p>
+
+                    <div class="theory-box">
+                        <h3>🚀 Problem Type and Solution Strategy</h3>
+                        <h4>Problem Type: Restricted Permutation (Counting Arrangements)</h4>
+                        <p>This is a permutation problem where one of the positions (the driver's seat) has a constraint: only Bonnie or Carlo can fill it. We use the Fundamental Counting Principle by filling the restricted position first.</p>
+                        
+                        <h4>Key Concept: Fundamental Counting Principle</h4>
+                        <p>If an event can occur in $m$ ways and a second, independent event can occur in $n$ ways, then the total number of ways both events can occur is $m \\times n$.</p>
+                        
+                        <h4>Strategy: Fill the Restricted Seat First</h4>
+                        <ol>
+                            <li>Count the number of choices for the **Driver's Seat**. (The restricted position).</li>
+                            <li>Count the number of people remaining for the other seats.</li>
+                            <li>Count the number of ways to arrange the remaining people in the remaining seats using factorials ($n!$).</li>
+                            <li>Multiply the results from steps 1 and 3.</li>
+                        </ol>
+                    </div>
+                    
+                    <hr>
+
+                    <h3>🔍 Detailed Solution: Why (D) $12$ is Correct</h3>
+
+                    <div class="solution-math">
+                        <h4>Step 1: Determine Choices for the Restricted Seat (Driver)</h4>
+                        <p>Only Bonnie (B) and Carlo (C) can drive. Ali (A) and Dianna (D) cannot.</p>
+                        <p>Number of choices for the Driver's Seat = $\\mathbf{2}$ (B or C).</p>
+                        
+                        <h4>Step 2: Determine Choices for the Remaining Seats</h4>
+                        <p>After the driver is chosen, there are $\\mathbf{3}$ people remaining to be seated in the $\\mathbf{3}$ remaining seats: the Front Passenger Seat, Back Seat 1, and Back Seat 2.</p>
+                        <p>The remaining people are the two non-drivers (Ali, Dianna) and the one non-driving candidate (the one who didn't drive).</p>
+
+                        <h4>Step 3: Arrange the Remaining People</h4>
+                        <p>The number of ways to arrange the $3$ remaining distinct people in the $3$ remaining distinct seats is a permutation of $3$ items taken $3$ at a time, or $3!$.</p>
+                        <p>Number of arrangements for the remaining seats = $3! = 3 \\times 2 \\times 1 = \\mathbf{6}$ ways.</p>
+
+                        <h4>Step 4: Calculate Total Arrangements</h4>
+                        <p>Total arrangements = (Choices for Driver) $\\times$ (Arrangements for Remaining Seats)</p>
+                        <p>Total arrangements = $2 \\times 6 = \\mathbf{12}$.</p>
+                        
+                        <h4>Answer</h4>
+                        <p>There are 12 possible seating arrangements. **Answer: (D) $12$**</p>
+                    </div>
+                </div>
+            `;
+            populateVoiceList();
+            typesetMath();
+        }
+
+        function renderTestPage() {
+            stopSpeaking();
+            currentPage = 'test';
+            const q = questions[currentQuestionIndex];
+            const qNum = currentQuestionIndex + 1;
+            const totalQuestions = questions.length;
+            const selectedAnswer = answers[currentQuestionIndex];
+            
+            function formatQuestionText(text) {
+                // Ensure MathJax renders the question text correctly
+                return `<p>${text}</p>`;
+            }
+
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>Practice Question ${qNum} of ${totalQuestions}</h2>
+                    <p>Student: **${studentName}**</p>
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('question-content')">Read Question</button>
+                    </div>
+                    <div id="question-content">
+                        <div class="question-title">${q.qType}</div>
+                        ${formatQuestionText(q.qPassage)}
+                        <div id="options-container">
+                            ${q.options.map((option, index) => `
+                                <div class="option ${selectedAnswer === option.charAt(1) ? 'selected' : ''}" 
+                                     data-option="${option.charAt(1)}" 
+                                     onclick="selectAnswer(this, ${currentQuestionIndex})">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div id="hint-box-${currentQuestionIndex}" class="hint-box">
+                        <p><strong>Detailed Hint and Strategy:</strong></p>
+                        <div class="solution-math">${q.hint}</div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn-secondary" onclick="showHint(${currentQuestionIndex})">Show Hint / Strategy</button>
+                        <button class="btn-success" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            `;
+            populateVoiceList(); 
+            typesetMath();
+        }
+
+        function renderResultsPage() {
+            stopSpeaking();
+            currentPage = 'results';
+            let correctCount = 0;
+            const incorrectSolutions = [];
+
+            questions.forEach((q, index) => {
+                // The correct answer is the letter (A, B, C, D, E). The option string starts with the option letter in parentheses.
+                const studentAnswerLetter = answers[index];
+                const correctAnswerLetter = q.options.find(opt => opt.startsWith(`(${q.correct})`)).charAt(1); 
+                
+                const isCorrect = studentAnswerLetter === correctAnswerLetter;
+                if (isCorrect) {
+                    correctCount++;
+                } else {
+                    incorrectSolutions.push({
+                        qNum: index + 1,
+                        qType: q.qType,
+                        questionPassage: q.qPassage,
+                        studentAnswer: studentAnswerLetter ? studentAnswerLetter : 'N/A',
+                        correctAnswer: correctAnswerLetter,
+                        correctOption: q.options.find(opt => opt.charAt(1) === correctAnswerLetter),
+                        solution: q.solution
+                    });
+                }
+            });
+
+            const totalQuestions = questions.length;
+            const reportText = `
+                <div class="results-summary">
+                    <h2>Analysis Report for ${studentName}</h2>
+                    <p>You have completed the practice! You demonstrated excellent focus and diligence in your studies.</p>
+                    <p>You answered **${correctCount}** out of ${totalQuestions} questions correctly.</p>
+                </div>
+                
+                ${incorrectSolutions.length > 0 ? `
+                    <h3>Review of Incorrect Answers (${incorrectSolutions.length} missed)</h3>
+                    <p>Please carefully review the solutions for the problems you missed. Use this as an opportunity to reinforce your understanding of the logic and constraints.</p>
+                    <div id="incorrect-solutions-list">
+                    ${incorrectSolutions.map(item => `
+                        <div class="incorrect-solution">
+                            <h4>Question ${item.qNum} (${item.qType})</h4>
+                            <p><strong>Scenario:</strong> ${item.questionPassage}</p>
+                            <p><strong>Your Answer:</strong> Option ${item.studentAnswer}</p>
+                            <p><strong>Correct Answer:</strong> ${item.correctOption} (Option ${item.correctAnswer})</p>
+                            <p><strong>Detailed Solution and Steps:</strong></p>
+                            <div class="solution-math">${item.solution}</div>
+                        </div>
+                    `).join('')}
+                    </div>
+                ` : `
+                    <h3>Perfect Score!</h3>
+                    <p>You answered all questions correctly. Exceptional work! You have mastered the logical ordering strategy!</p>
+                `}
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-primary" onclick="retakeTest()">Retake Practice</button>
+                </div>
+            `;
+
+            appContainer.innerHTML = `<div class="card" id="results-report">${reportText}</div>`;
+            populateVoiceList();
+            typesetMath();
+            speakContent('results-report'); // Auto-read the report
+        }
+
+
+        // 10 Practice Questions focusing on Combinatorics and Restricted Arrangements
+        const questions = [
+            // Problem 1: Restricted Driver (More people than seats)
+            { 
+                qType: "Restricted Permutation / Car Arrangement",
+                qPassage: "Five people (A, B, C, D, E) are going on a trip, but the car only has four seats. Only A and B can drive. How many different seating arrangements are possible?",
+                options: ["(A) 24", "(B) 36", "(C) 48", "(D) 60", "(E) 72"], 
+                correct: 'C', 
+                hint: "First, choose the driver (2 options). Then, choose 3 of the remaining 4 people to fill the 3 passenger seats. Finally, arrange these 3 people in the 3 passenger seats. Calculation: (Driver choices) $\\times$ (Ways to choose 3 people) $\\times$ (Ways to arrange them in the 3 seats). Simpler: (Driver choices) $\\times P(4, 3)$.", 
+                solution: "1. **Driver:** 2 choices (A or B).<br>2. **Remaining Seats:** 4 people remain, and 3 passenger seats need to be filled. The number of ways to choose and arrange the 3 people in the 3 seats from the remaining 4 is $P(4, 3) = 4 \\times 3 \\times 2 = 24$.<br>3. **Total:** $2 \\times 24 = 48$. **Answer: (C) 48**"
+            },
+            // Problem 2: Adjacent Restriction (Block)
+            { 
+                qType: "Permutation / Adjacent Constraint",
+                qPassage: "Five different books (A, B, C, D, E) are to be arranged on a shelf. If books A and B must be placed next to each other, how many distinct arrangements are there?",
+                options: ["(A) 12", "(B) 24", "(C) 48", "(D) 72", "(E) 120"], 
+                correct: 'C', 
+                hint: "Treat the two adjacent items (A and B) as a single block. Now you are arranging 4 units: $(\\text{AB}), C, D, E$. First, find the number of ways to arrange these 4 units. Then, multiply by the number of ways A and B can be arranged internally.", 
+                solution: "1. **Treat as Block:** Group (AB) as one unit. We arrange 4 units: $4! = 24$.<br>2. **Internal Arrangement:** Within the block, A and B can be arranged as AB or BA ($2! = 2$).<br>3. **Total:** $24 \\times 2 = 48$. **Answer: (C) 48**"
+            },
+            // Problem 3: Non-Adjacent Restriction (Total - Adjacent)
+            { 
+                qType: "Permutation / Non-Adjacent Constraint",
+                qPassage: "Five people (A, B, C, D, E) are lining up for a photograph. How many arrangements are possible if A and B cannot stand next to each other?",
+                options: ["(A) 48", "(B) 60", "(C) 64", "(D) 72", "(E) 96"], 
+                correct: 'D', 
+                hint: "Use the complementary counting method: Total Arrangements - Arrangements where A and B are Together. Total arrangements are $5!$. Arrangements where A and B are together is $4! \\times 2!$ (from previous problem logic).", 
+                solution: "1. **Total Arrangements:** $5! = 120$.<br>2. **Adjacent Arrangements:** $4! \\times 2! = 24 \\times 2 = 48$.<br>3. **Non-Adjacent Arrangements:** $120 - 48 = 72$. **Answer: (D) 72**"
+            },
+            // Problem 4: Committee Selection (Combinations with Constraints)
+            { 
+                qType: "Combination / Constrained Selection",
+                qPassage: "From a group of 7 students (3 boys and 4 girls), a committee of 3 must be chosen. How many different committees can be formed if the committee must contain exactly 2 girls?",
+                options: ["(A) 12", "(B) 15", "(C) 16", "(D) 18", "(E) 24"], 
+                correct: 'D', 
+                hint: "The committee size is 3. If it must have 2 girls, the remaining $3-2=1$ member must be a boy. Calculate the ways to choose the girls ($\\binom{4}{2}$) and multiply by the ways to choose the boy ($\\binom{3}{1}$).", 
+                solution: "1. **Choose Girls:** $\\binom{4}{2} = \\frac{4 \\times 3}{2 \\times 1} = 6$ ways.<br>2. **Choose Boys:** $\\binom{3}{1} = 3$ ways.<br>3. **Total:** $6 \\times 3 = 18$ committees. **Answer: (D) 18**"
+            },
+            // Problem 5: Permutation with Repetition
+            { 
+                qType: "Permutation / Repeated Elements",
+                qPassage: "How many distinct ways are there to arrange the letters of the word 'SUCCESS'?",
+                options: ["(A) 210", "(B) 360", "(C) 380", "(D) 420", "(E) 5040"], 
+                correct: 'D', 
+                hint: "The word has 7 letters total. Identify the letters that repeat: S repeats 3 times ($3!$) and C repeats 2 times ($2!$). The formula is $\\frac{\\text{Total Letters}!}{\\text{Repeated Letter 1}! \\times \\text{Repeated Letter 2}! ...}$", 
+                solution: "1. **Total letters:** 7.<br>2. **Repetitions:** S (3 times), C (2 times).<br>3. **Total Distinct Arrangements:** $\\frac{7!}{3! \\cdot 2!} = \\frac{5040}{6 \\cdot 2} = \\frac{5040}{12} = 420$. **Answer: (D) 420**"
+            },
+            // Problem 6: Circular Permutation
+            { 
+                qType: "Permutation / Circular Arrangement",
+                qPassage: "Six distinct friends are sitting around a circular table. If the rotations of the same arrangement are considered identical, how many distinct seating arrangements are possible?",
+                options: ["(A) 72", "(B) 100", "(C) 112", "(D) 120", "(E) 720"], 
+                correct: 'D', 
+                hint: "For $n$ distinct items arranged in a circle, the number of distinct arrangements is given by $(n-1)!$.", 
+                solution: "The number of friends is $n=6$. Distinct circular arrangements $=(6-1)! = 5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$. **Answer: (D) 120**"
+            },
+            // Problem 7: Circular Permutation with Adjacent Restriction
+            { 
+                qType: "Permutation / Circular & Adjacent Constraint",
+                qPassage: "Six distinct friends are sitting around a circular table. If two specific friends, X and Y, must sit next to each other, how many distinct arrangements are possible?",
+                options: ["(A) 24", "(B) 36", "(C) 48", "(D) 72", "(E) 120"], 
+                correct: 'C', 
+                hint: "Treat X and Y as a single block. This creates 5 units to arrange circularly: $(\\text{XY}), A, B, C, D$. First, find the circular arrangement of these 5 units. Then, multiply by the internal arrangement of the X Y block.", 
+                solution: "1. **Treat as Block:** Group (XY) as one unit. We arrange $n=5$ units circularly: $(5-1)! = 4! = 24$.<br>2. **Internal Arrangement:** X and Y can be arranged as XY or YX ($2! = 2$).<br>3. **Total:** $24 \\times 2 = 48$. **Answer: (C) 48**"
+            },
+            // Problem 8: Restricted Seating (Specific Seat)
+            { 
+                qType: "Permutation / Fixed Position Constraint",
+                qPassage: "Five people are sitting in a row of 5 chairs. How many possible arrangements are there if person A must always sit in the middle chair?",
+                options: ["(A) 5", "(B) 10", "(C) 12", "(D) 20", "(E) 24"], 
+                correct: 'E', 
+                hint: "Fix person A in the middle chair (1 way). This leaves 4 remaining chairs and 4 remaining people. The number of ways to arrange the remaining people is $4!$.", 
+                solution: "1. **Middle Chair:** 1 choice (Person A).<br>2. **Remaining Seats:** 4 people remain for the 4 remaining seats. Arrangements $= 4! = 4 \\times 3 \\times 2 \\times 1 = 24$.<br>3. **Total:** $1 \\times 24 = 24$. **Answer: (E) 24**"
+            },
+            // Problem 9: Choosing with Titles (Permutation)
+            { 
+                qType: "Permutation / Choosing for Positions",
+                qPassage: "From a club of 5 students, a President, Vice-President, and Secretary must be chosen. How many different slates of officers are possible?",
+                options: ["(A) 10", "(B) 20", "(C) 30", "(D) 60", "(E) 120"], 
+                correct: 'D', 
+                hint: "Since the roles (President, VP, Secretary) are distinct, the order of selection matters. This is a permutation of 5 objects taken 3 at a time, $P(5, 3)$.", 
+                solution: "The number of ways to choose a President is 5. Once the President is chosen, there are 4 choices for VP, and 3 choices for Secretary. $P(5, 3) = 5 \\times 4 \\times 3 = 60$. **Answer: (D) 60**"
+            },
+            // Problem 10: Alternating Restriction
+            { 
+                qType: "Permutation / Alternating Constraint",
+                qPassage: "Six people (3 men and 3 women) are sitting in a row of 6 chairs. How many arrangements are possible if men and women must alternate?",
+                options: ["(A) 36", "(B) 60", "(C) 72", "(D) 144", "(E) 720"], 
+                correct: 'C', 
+                hint: "There are two possible starting patterns: M W M W M W or W M W M W M. Calculate the arrangements for the men ($3!$) and the arrangements for the women ($3!$). Then multiply by the number of patterns (2).", 
+                solution: "1. **Arrangement Patterns:** Two patterns are possible: M W M W M W and W M W M W M.<br>2. **Men's Arrangement:** $3! = 6$ ways.<br>3. **Women's Arrangement:** $3! = 6$ ways.<br>4. **Total:** $2 \\times (3! \\times 3!) = 2 \\times (6 \\times 6) = 72$. **Answer: (C) 72**"
+            }
+        ];
+
+        // Call renderHomePage to load the new content on initial page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomePage();
+        });
+
+    </script>
+</body>
+</html>
